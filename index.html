@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AttendanceX | Smart Attendance Management</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- ==== Sidebar ==== -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand" id="home-logo" role="button" tabindex="0">
+        <div class="brand-logo">A</div>
+        <div>
+          <h2>AttendanceX</h2>
+          <span>Smart Attendance Portal</span>
+        </div>
+      </div>
+
+      <div class="nav-title">MAIN MENU</div>
+
+      <nav class="sidebar-nav">
+
+        <button class="nav-link active" data-page="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-link" data-page="attendance">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Attendance</span>
+        </button>
+
+        <button class="nav-link" data-page="about">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>About Us</span>
+        </button>
+
+        <button class="nav-link" data-page="notices">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Notice Board</span>
+        </button>
+
+        <button class="nav-link" data-page="gallery">
+          <i class="fa-solid fa-images"></i>
+          <span>Gallery</span>
+        </button>
+
+        <button class="nav-link" data-page="contact">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Contact</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+        <h4>AttendanceX Portal</h4>
+        <p>Making attendance simple, smart and accessible for everyone.</p>
+      </div>
+
+    </aside>
+
+
+    <!-- ==== Main Content ==== -->
+    <main class="main-content">
+
+      <!-- Top Header -->
+      <header class="top-header">
+
+        <div class="header-title">
+          Attendance Management System
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="header-actions">
+
+          <div class="date-time">
+            <strong id="current-time">00:00:00</strong>
+            <span id="current-date">Loading date...</span>
+          </div>
+
+          <button class="theme-btn" id="theme-toggle">
+            <i class="fa-solid fa-moon"></i>
+            Dark
+          </button>
+
+          <button class="login-btn" id="login-open">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- ==== Page Content ==== -->
+      <div class="content-area">
+
+
+        <!-- ==== Dashboard Page ==== -->
+        <section class="page active" id="dashboard">
+
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+
+            <div class="welcome-text">
+              <span class="welcome-label">WELCOME TO ATTENDANCEX</span>
+
+              <h1>AttendanceX Portal</h1>
+
+              <p>
+                Smart attendance management for everyone.
+              </p>
+            </div>
+
+            <button class="explore-btn" data-goto="attendance">
+              Explore Attendance
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+          </div>
+
+
+          <!-- Statistics Cards -->
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <div>
+                <span>Total Students</span>
+                <h2>1,250</h2>
+                <small>Active student records</small>
+              </div>
+
+              <div class="stat-icon blue">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+
+
+            <div class="stat-card">
+              <div>
+                <span>Present Today</span>
+                <h2 id="present-count">986</h2>
+                <small>Today's attendance</small>
+              </div>
+
+              <div class="stat-icon green">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+            </div>
+
+
+            <div class="stat-card">
+              <div>
+                <span>Absent Today</span>
+                <h2 id="absent-count">264</h2>
+                <small>Daily attendance status</small>
+              </div>
+
+              <div class="stat-icon orange">
+                <i class="fa-solid fa-user-xmark"></i>
+              </div>
+            </div>
+
+
+            <div class="stat-card">
+              <div>
+                <span>Attendance Rate</span>
+                <h2 id="attendance-rate">78.9%</h2>
+                <small>Overall daily rate</small>
+              </div>
+
+              <div class="stat-icon purple">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- Attendance Overview and Notices -->
+          <div class="dashboard-grid">
+
+            <div class="content-card">
+
+              <div class="section-heading">
+                <div>
+                  <h2>Attendance Overview</h2>
+                  <p>Weekly attendance performance</p>
+                </div>
+
+                <span class="status-badge">This Week</span>
+              </div>
+
+              <!-- Chart will be styled with CSS -->
+              <div class="chart-container">
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:70%"></div>
+                  <span>Sat</span>
+                </div>
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:82%"></div>
+                  <span>Sun</span>
+                </div>
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:74%"></div>
+                  <span>Mon</span>
+                </div>
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:91%"></div>
+                  <span>Tue</span>
+                </div>
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:78%"></div>
+                  <span>Wed</span>
+                </div>
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:86%"></div>
+                  <span>Thu</span>
+                </div>
+
+                <div class="chart-bar">
+                  <div class="bar" style="height:59%"></div>
+                  <span>Fri</span>
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+              <div class="section-heading">
+                <div>
+                  <h2>Latest Notices</h2>
+                  <p>Recent announcements</p>
+                </div>
+
+                <button class="view-all-btn" data-goto="notices">
+                  View All
+                </button>
+              </div>
+
+              <div class="notice-list">
+
+                <div class="notice-item">
+                  <span class="notice-dot green-dot"></span>
+
+                  <div>
+                    <h4>Academic Schedule Update</h4>
+                    <p>New class schedule has been published.</p>
+                  </div>
+                </div>
+
+                <div class="notice-item">
+                  <span class="notice-dot orange-dot"></span>
+
+                  <div>
+                    <h4>Monthly Attendance Report</h4>
+                    <p>Monthly report is now available.</p>
+                  </div>
+                </div>
+
+                <div class="notice-item">
+                  <span class="notice-dot purple-dot"></span>
+
+                  <div>
+                    <h4>System Maintenance Notice</h4>
+                    <p>Scheduled maintenance information.</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Features -->
+          <div class="section-heading feature-heading">
+            <div>
+              <h3>What makes AttendanceX useful?</h3>
+              <p>Built for everyday use</p>
+            </div>
+          </div>
+
+          <div class="features-grid">
+
+            <div class="feature-card">
+              <i class="fa-solid fa-shield-halved"></i>
+              <h3>Secure Role Access</h3>
+              <p>
+                Separate access for students, teachers
+                and administrators.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <i class="fa-solid fa-calendar-days"></i>
+              <h3>Calendar-based Records</h3>
+              <p>
+                View daily attendance and track
+                previous records.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <h3>Responsive Design</h3>
+              <p>
+                Access the portal from desktop,
+                tablet or mobile devices.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==== Attendance Page ==== -->
+        <section class="page" id="attendance">
+
+          <div class="section-heading">
+            <div>
+              <h2>Attendance Management</h2>
+              <p>Choose a date to view attendance records</p>
+            </div>
+
+            <span class="status-badge" id="user-role">
+              Guest Mode
+            </span>
+          </div>
+
+
+          <div class="attendance-grid">
+
+            <!-- Calendar -->
+            <div class="content-card">
+
+              <div class="calendar-header">
+
+                <button class="calendar-arrow" id="prev-month">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <h3 id="calendar-month">December 2026</h3>
+
+                <button class="calendar-arrow" id="next-month">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+              </div>
+
+              <div class="calendar-grid" id="calendar">
+
+                <!-- JavaScript will generate calendar days -->
+
+              </div>
+
+            </div>
+
+
+            <!-- Selected Date -->
+            <div class="content-card selected-date-card">
+
+              <h3>Selected Date</h3>
+
+              <p id="selected-date">
+                Select a date
+              </p>
+
+              <div class="attendance-status">
+                <span>Attendance Status</span>
+                <strong id="selected-status">Not Marked</strong>
+              </div>
+
+              <button class="primary-btn" id="mark-attendance">
+                Mark Today's Attendance
+              </button>
+
+              <button class="secondary-btn" id="edit-attendance">
+                Edit Previous Attendance
+              </button>
+
+              <p class="attendance-message" id="attendance-message">
+                Login is required to mark attendance.
+                Students can only mark today's attendance.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- Attendance History -->
+          <div class="section-heading">
+            <div>
+              <h2>Attendance History</h2>
+              <p>Recent attendance records</p>
+            </div>
+          </div>
+
+          <div class="content-card">
+
+            <div class="history-list" id="attendance-history">
+
+              <div class="history-item">
+                <span>Today's Record</span>
+                <strong>Not Marked</strong>
+              </div>
+
+              <div class="history-item">
+                <span>Previous Records</span>
+                <span>Teacher/Admin can edit</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==== About Page ==== -->
+        <section class="page" id="about">
+
+          <div class="section-heading">
+            <div>
+              <h2>About AttendanceX</h2>
+              <p>Smart, simple and organized attendance management</p>
+            </div>
+          </div>
+
+          <div class="content-card about-card">
+
+            <h2>Our Purpose</h2>
+
+            <p>
+              AttendanceX is designed to make attendance
+              management easier for educational institutions.
+              It brings students, teachers and administrators
+              together in one organized platform.
+            </p>
+
+            <h3>Built for everyday use</h3>
+
+            <p>
+              Our goal is to make attendance tracking transparent,
+              accessible and efficient with a clear calendar,
+              role-based access and timely notices.
+            </p>
+
+            <h3>What makes AttendanceX useful?</h3>
+
+            <div class="features-grid">
+
+              <div class="feature-card">
+                <i class="fa-solid fa-lock"></i>
+                <h3>Secure Role Access</h3>
+                <p>Role-based tools for different users.</p>
+              </div>
+
+              <div class="feature-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>Calendar-based Records</h3>
+                <p>Organized daily and historical records.</p>
+              </div>
+
+              <div class="feature-card">
+                <i class="fa-solid fa-laptop"></i>
+                <h3>Responsive Design</h3>
+                <p>Works across different screen sizes.</p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==== Notice Board Page ==== -->
+        <section class="page" id="notices">
+
+          <div class="section-heading">
+            <div>
+              <h2>Notice &amp; Updates</h2>
+              <p>Stay informed with the latest announcements</p>
+            </div>
+          </div>
+
+          <div class="content-card notice-page-list">
+
+            <div class="notice-item">
+              <span class="notice-dot green-dot"></span>
+              <div>
+                <h4>Academic Schedule Update</h4>
+                <p>
+                  Updated academic schedule and class routine
+                  information.
+                </p>
+              </div>
+            </div>
+
+            <div class="notice-item">
+              <span class="notice-dot orange-dot"></span>
+              <div>
+                <h4>Monthly Attendance Report</h4>
+                <p>
+                  Monthly attendance reports are available
+                  for review.
+                </p>
+              </div>
+            </div>
+
+            <div class="notice-item">
+              <span class="notice-dot purple-dot"></span>
+              <div>
+                <h4>System Maintenance Notice</h4>
+                <p>
+                  System maintenance and service updates.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ==== Gallery Page ==== -->
+        <section class="page" id="gallery">
+
+          <div class="section-heading">
+            <div>
+              <h2>Academic Activities</h2>
+              <p>Moments from our learning community</p>
+            </div>
+          </div>
+
+          <div class="features-grid">
+
+            <div class="feature-card gallery-card">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <h3>Student Activities</h3>
+              <p>
+                Learning, collaboration and campus activities.
+              </p>
+            </div>
+
+            <div class="feature-card gallery-card">
+              <i class="fa-solid fa-trophy"></i>
+              <h3>Events &amp; Achievements</h3>
+              <p>
+                Celebrating participation and achievements.
+              </p>
+            </div>
+
+            <div class="feature-card gallery-card">
+              <i class="fa-solid fa-book-open"></i>
+              <h3>Academic Moments</h3>
+              <p>
+                Everyday moments from academic life.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==== Contact Page ==== -->
+        <section class="page" id="contact">
+
+          <div class="section-heading">
+            <div>
+              <h2>Get in Touch</h2>
+              <p>Have a question? Send us a message</p>
+            </div>
+          </div>
+
+          <div class="content-card contact-card">
+
+            <form id="contact-form">
+
+              <div class="form-row">
+
+                <div class="form-group">
+                  <label for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" placeholder="Enter your email" required>
+                </div>
+
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" placeholder="Message subject" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="5" placeholder="Write your message" required></textarea>
+              </div>
+
+              <button type="submit" class="primary-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+                Send a Message
+              </button>
+
+              <p id="contact-feedback"></p>
+
+            </form>
+
+          </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <p>
+            © 2026 AttendanceX Portal.
+            Smart attendance management for everyone.
+          </p>
+        </footer>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- ==== Login Modal ==== -->
+  <div class="modal-overlay" id="login-modal">
+
+    <div class="login-modal">
+
+      <div class="modal-brand">
+
+        <div class="brand-logo">A</div>
+
+        <div>
+          <h3>AttendanceX Portal</h3>
+          <span>Welcome back to your account</span>
+        </div>
+
+      </div>
+
+      <h2>Welcome Back</h2>
+
+      <p class="modal-description">
+        Login to continue to your dashboard.
+      </p>
+
+
+      <form id="login-form">
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+
+        <div class="form-group">
+          <label for="account-role">Account Role</label>
+
+          <select id="account-role" required>
+
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Admin">Admin</option>
+
+          </select>
+        </div>
+
+
+        <div class="modal-buttons">
+
+          <button type="button" class="secondary-btn" id="login-cancel">
+            Cancel
+          </button>
+
+          <button type="submit" class="primary-btn">
+            Login
+          </button>
+
+        </div>
+
+      </form>
+
+      <p class="demo-notice">
+        Demo preview only — authentication is not connected to a backend.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
